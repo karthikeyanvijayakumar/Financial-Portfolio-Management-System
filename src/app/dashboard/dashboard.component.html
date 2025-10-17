@@ -1,0 +1,36 @@
+<h2>Portfolio Dashboard</h2>
+
+<div class="dashboard-container">
+  
+  <div class="chart-wrapper">
+    <canvas #portfolioChart></canvas>
+  </div>
+
+  <div class="investment-list">
+    <h3>Investments</h3>
+
+    <div 
+      class="investment-card"
+      *ngFor="let investment of investments; let i = index"
+      [appPerformanceHighlight]="investment.done ?? false"
+    >
+      <div class="card-header">
+        <h4>{{ investment.assetType }}</h4>
+      </div>
+
+      <div class="card-body">
+        <p><strong>Quantity:</strong> {{ investment.quantity }}</p>
+        <p><strong>Purchase Price:</strong> {{ investment.purchasePrice | returnRate }}</p>
+        <p><strong>Date:</strong> {{ investment.purchaseDate }}</p>
+      </div>
+
+      <div class="card-footer">
+        <button (click)="store.markAsDone(i)">
+          {{ investment.done ? 'Completed' : 'Mark Done' }}
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+
